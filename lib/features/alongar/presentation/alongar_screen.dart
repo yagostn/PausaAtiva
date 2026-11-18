@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'sequencia_screen.dart';
 import '../data/alongamentos_estaticos.dart';
 import '../domain/alongamento.dart';
 
@@ -19,6 +20,13 @@ class AlongarScreen extends StatelessWidget {
           Text(
             'Movimentos rápidos, sem sair da cadeira.',
             style: tema.bodyLarge,
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SequenciaScreen()),
+            ),
+            child: const Text('Iniciar sequência'),
           ),
           const SizedBox(height: 16),
           for (final alongamento in alongamentosEstaticos)
