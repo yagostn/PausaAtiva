@@ -26,12 +26,24 @@ void main() {
     fail('Não apareceu: $alvo');
   }
 
+  // Rola até o alvo e fecha o teclado antes de tocar, como uma pessoa faria.
+  Future<void> tocar(WidgetTester t, Finder alvo) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await esperar(t, 400);
+    await t.ensureVisible(alvo.first);
+    await esperar(t, 300);
+    await t.tap(alvo.first);
+    await esperar(t, 300);
+  }
+
   testWidgets('ciclo completo com conta nova', (t) async {
     final email =
         'teste${DateTime.now().millisecondsSinceEpoch}@pausaativa.dev';
     const senha = 'senha-teste-123';
 
     await app.main();
+    // Começa sem sessão, mesmo que uma execução anterior tenha deixado uma.
+    await FirebaseAuth.instance.signOut();
     await ate(t, find.text('Criar conta'));
 
     // Cadastro: sem o aceite, o botão não segue.
@@ -43,27 +55,35 @@ void main() {
     );
     await t.enterText(find.widgetWithText(TextField, 'E-mail'), email);
     await t.enterText(find.widgetWithText(TextField, 'Senha'), senha);
-    await t.tap(find.byType(Checkbox));
+    await tocar(t, find.text('Li e aceito os termos e a privacidade'));
+    expect(t.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
     await esperar(t, 300);
-    await t.tap(find.text('Criar conta').last);
+    // O título da AppBar também diz "Criar conta": toca no botão.
+    await tocar(
+      t,
+      find.ancestor(
+        of: find.text('Criar conta'),
+        matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+      ),
+    );
 
     // Primeira conta: configura a jornada.
-    await ate(t, find.text('Continuar'));
-    await t.tap(find.text('60 min'));
-    await t.tap(find.text('2 min'));
+    await ate(t, find.text('Continuar'), segundos: 30);
+    await tocar(t, find.text('60 min'));
+    await tocar(t, find.text('2 min'));
     await esperar(t, 300);
-    await t.tap(find.text('Continuar'));
+    await tocar(t, find.text('Continuar'));
     await ate(t, find.text('Pronto para iniciar'));
     expect(find.text('Sessão focada 60 min'), findsOneWidget);
 
     // Timer: iniciar, pausar, retomar.
-    await t.tap(find.text('Iniciar timer'));
+    await tocar(t, find.text('Iniciar timer'));
     await esperar(t);
     expect(find.text('Em andamento'), findsOneWidget);
-    await t.tap(find.text('Pausar'));
+    await tocar(t, find.text('Pausar'));
     await esperar(t);
     expect(find.text('Pausado'), findsOneWidget);
-    await t.tap(find.text('Retomar'));
+    await tocar(t, find.text('Retomar'));
     await esperar(t);
     expect(find.text('Em andamento'), findsOneWidget);
 
@@ -73,17 +93,17 @@ void main() {
     await t.tap(find.text('Iniciar sequência'));
     await esperar(t);
     expect(find.text('1 de 4'), findsOneWidget);
-    await t.tap(find.text('Pular etapa'));
+    await tocar(t, find.text('Pular etapa'));
     await esperar(t);
     expect(find.text('2 de 4'), findsOneWidget);
-    await t.tap(find.text('Concluir pausa'));
+    await tocar(t, find.text('Concluir pausa'));
     await ate(t, find.text('Pausa registrada.'));
 
     // Relatório e histórico mostram a pausa.
     await t.tap(find.text('Relatório').last);
     await esperar(t);
     expect(find.text('pausa concluída'), findsOneWidget);
-    await t.tap(find.text('Ver histórico de pausas'));
+    await tocar(t, find.text('Ver histórico de pausas'));
     await esperar(t);
     expect(find.text('Hoje'), findsOneWidget);
     expect(find.text('Alongamento'), findsOneWidget);
@@ -115,20 +135,20 @@ void main() {
     await esperar(t);
     expect(find.text('Pessoa Teste'), findsOneWidget);
     expect(find.text(email), findsOneWidget);
-    await t.tap(find.text('Excluir conta'));
+    await tocar(t, find.text('Excluir conta'));
     await esperar(t);
     await t.enterText(
       find.widgetWithText(TextField, 'Confirme sua senha'),
       senha,
     );
-    await t.tap(find.text('Excluir'));
+    await tocar(t, find.text('Excluir'));
     await ate(t, find.text('Não monitoramos seu computador.'));
     expect(FirebaseAuth.instance.currentUser, isNull);
 
     // A mesma conta não entra mais.
     await t.enterText(find.widgetWithText(TextField, 'E-mail'), email);
     await t.enterText(find.widgetWithText(TextField, 'Senha'), senha);
-    await t.tap(find.text('Entrar'));
+    await tocar(t, find.text('Entrar'));
     await ate(t, find.text('E-mail ou senha não conferem. Tente de novo.'));
   });
 }

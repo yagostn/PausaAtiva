@@ -40,29 +40,35 @@ class _ContaAberta extends ConsumerStatefulWidget {
 }
 
 class _ContaAbertaState extends ConsumerState<_ContaAberta> {
+  // A sincronização só começa depois que a cópia local é desta conta. Antes,
+  // ela podia subir a jornada padrão e a conta nova pulava a configuração.
   late final Future<bool> _precisaConfigurar = ref
       .read(dadosLocaisProvider)
-      .assumir(widget.uid);
+      .assumir(widget.uid)
+      .then((precisa) {
+        ref.read(sincronizacaoProvider)
+          ..iniciar()
+          ..enviarTudo();
+        return precisa;
+      });
   bool _configurou = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final sincronizacao = ref.read(sincronizacaoProvider)..iniciar();
-    sincronizacao.enviarTudo();
-  }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<bool>(
       future: _precisaConfigurar,
       builder: (context, snap) {
-        if (!snap.hasData) {
+        if (snap.hasError) {
+          debugPrint(
+            'Falha ao preparar a conta: ${snap.error}\n${snap.stackTrace}',
+          );
+        }
+        if (!snap.hasData && !snap.hasError) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        if (snap.data! && !_configurou) {
+        if ((snap.data ?? true) && !_configurou) {
           return _JornadaInicial(
             aoContinuar: () => setState(() => _configurou = true),
           );
