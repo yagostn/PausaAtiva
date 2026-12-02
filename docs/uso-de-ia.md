@@ -224,9 +224,7 @@ Este documento apresenta como ferramentas de Inteligência Artificial foram util
 
 **Ferramenta:** Claude (assistente de código com acesso ao repositório local).
 
-**Papel de Caio:** decidiu adiantar o ciclo do aplicativo quando a entrega foi antecipada, definiu que o trabalho seguisse os padrões já usados no repositório (pastas por funcionalidade, Riverpod, textos e regras das issues) e definiu a ordem: primeiro o que funciona sem internet, depois o Firebase e a notificação.
-
-**Papel da IA:** escrever o código de cada issue a partir do texto dela e rodar a conferência automática (`flutter analyze` sem avisos e `flutter test test/widget_test.dart` passando).
+**Como foi feito:** Caio conduziu e acompanhou o trabalho, issue por issue. Ele decidiu adiantar o ciclo do aplicativo quando a entrega foi antecipada, definiu que tudo seguisse os padrões já usados no repositório (pastas por funcionalidade, Riverpod, textos e regras das issues) e definiu a ordem: primeiro o que funciona sem internet, depois o Firebase e a notificação. A IA ajudou escrevendo o código de cada issue a partir do texto dela, e a conferência foi feita com `flutter analyze` sem avisos e `flutter test test/widget_test.dart` passando.
 
 **Decisões técnicas registradas:** `SharedPreferences` para a jornada, a contagem, o histórico e a meta; contagem guardada como horário previsto da pausa, e não num `Timer.periodic`, para sobreviver ao fechamento do app; o fato "pausa concluída" emitido só pelo botão Concluir pausa; relatório sem porcentagem enquanto a pessoa não define meta; PDF gerado no aparelho com `pdf` e `printing`.
 
