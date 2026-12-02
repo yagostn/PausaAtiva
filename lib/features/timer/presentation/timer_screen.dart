@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../conta/presentation/perfil_screen.dart';
 import '../../lembretes/data/jornada_store.dart';
 import '../data/contagem_store.dart';
 import '../domain/dicas_postura.dart';
@@ -57,9 +58,8 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
     final agora = DateTime.now();
     final intervalo = Duration(minutes: jornada.intervaloMinutos);
     final restante = contagem.restante(agora, intervalo);
-    final proxima = contagem.status == TimerStatus.emAndamento
-        ? contagem.fim!
-        : agora.add(restante);
+    final proxima =
+        contagem.proximaPausa(agora, intervalo) ?? agora.add(restante);
     final testeAtivo = _teste != null && _teste!.isAfter(agora);
     final testeChegou = _teste != null && !testeAtivo;
 
@@ -67,7 +67,18 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
       child: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          Text('Timer', style: tema.titleLarge),
+          Row(
+            children: [
+              Expanded(child: Text('Timer', style: tema.titleLarge)),
+              IconButton(
+                tooltip: 'Perfil',
+                icon: const Icon(Icons.account_circle_outlined),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const PerfilScreen()),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 4),
           Text(
             'Sessão focada ${jornada.intervaloMinutos} min',
@@ -96,8 +107,6 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
                   ? 'Próxima pausa ${jornada.intervaloMinutos} min após iniciar'
                   : contagem.status == TimerStatus.pausado
                   ? 'Contagem pausada'
-                  : restante == Duration.zero
-                  ? 'Hora da pausa'
                   : 'Próxima pausa às ${_hora(proxima)}',
               style: tema.bodyLarge,
             ),
@@ -145,12 +154,7 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
           if (testeChegou)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                'Hora de cuidar da postura. Que tal uma pausa de '
-                '${jornada.duracaoMinutos} '
-                '${jornada.duracaoMinutos == 1 ? 'minuto' : 'minutos'}?',
-                style: tema.bodyLarge,
-              ),
+              child: Text('Lembrete de teste enviado.', style: tema.bodyMedium),
             ),
         ],
       ),

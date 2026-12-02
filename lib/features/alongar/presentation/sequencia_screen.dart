@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../historico/data/historico_store.dart';
 import '../../historico/domain/pausa_concluida.dart';
 import '../../lembretes/data/jornada_store.dart';
+import '../../timer/data/contagem_store.dart';
 import '../data/alongamentos_estaticos.dart';
 
 /// Percorre os quatro passos com "1 de 4" e um countdown por passo (#31).
@@ -76,6 +77,7 @@ class _SequenciaScreenState extends ConsumerState<SequenciaScreen> {
             duracao: DateTime.now().difference(_inicio),
           ),
         );
+    ref.read(contagemProvider.notifier).recomecarSeEmAndamento();
     final mensageiro = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
     mensageiro.showSnackBar(const SnackBar(content: Text('Pausa registrada.')));

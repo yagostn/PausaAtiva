@@ -29,12 +29,25 @@ class Contagem {
   final DateTime? fim;
   final Duration? restantePausado;
 
+  /// Quanto falta para a próxima pausa. Depois do horário previsto, a rotina
+  /// segue: a próxima pausa é a seguinte, um intervalo depois, sem cobrança
+  /// pela pausa que passou (#17).
   Duration restante(DateTime agora, Duration intervalo) => switch (status) {
     TimerStatus.pronto => intervalo,
     TimerStatus.pausado => restantePausado!,
-    TimerStatus.emAndamento =>
-      fim!.isAfter(agora) ? fim!.difference(agora) : Duration.zero,
+    TimerStatus.emAndamento => proximaPausa(
+      agora,
+      intervalo,
+    )!.difference(agora),
   };
+
+  /// O horário da próxima pausa da rotina, ou `null` fora de andamento.
+  DateTime? proximaPausa(DateTime agora, Duration intervalo) {
+    if (status != TimerStatus.emAndamento) return null;
+    if (fim!.isAfter(agora)) return fim;
+    final passou = agora.difference(fim!).inSeconds % intervalo.inSeconds;
+    return agora.add(Duration(seconds: intervalo.inSeconds - passou));
+  }
 
   Map<String, Object?> toJson() => {
     'status': status.name,
