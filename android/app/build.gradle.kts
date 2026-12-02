@@ -9,7 +9,8 @@ plugins {
 
 android {
     namespace = "com.pausaativa.pausa_ativa"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications e androidx.core 1.19 exigem compilar com o SDK 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
