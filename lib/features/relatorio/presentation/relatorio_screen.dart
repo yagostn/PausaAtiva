@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:printing/printing.dart';
 
 import '../../historico/data/historico_store.dart';
 import '../../historico/presentation/historico_screen.dart';
 import '../data/meta_store.dart';
+import '../data/relatorio_pdf.dart';
 import '../domain/resumo_semana.dart';
 
 /// Relatório da semana corrente (issue #51), sem frase de cobrança.
@@ -121,6 +123,18 @@ class RelatorioScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 24),
+          FilledButton.icon(
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            label: const Text('Exportar PDF'),
+            onPressed: () async {
+              final bytes = await gerarRelatorioPdf(resumo, meta: meta);
+              await Printing.sharePdf(
+                bytes: bytes,
+                filename: nomeArquivoRelatorio(resumo),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             icon: const Icon(Icons.history),
             label: const Text('Ver histórico de pausas'),
