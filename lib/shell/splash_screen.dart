@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'shell_screen.dart';
+import 'auth_gate.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Future<void>.delayed(const Duration(milliseconds: 900), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => const ShellScreen()),
+        MaterialPageRoute<void>(builder: (_) => const AuthGate()),
       );
     });
   }

@@ -2,7 +2,7 @@
 
 Registro das mudanças relevantes do projeto PausaAtiva.
 
-## [Não lançado] — 11/11/2026
+## [Não lançado] — 01/12/2026
 
 ### Adicionado
 - `docs/decisao-escopo-unidade-ii.md`: proposta do **Caminho A** para a Unidade II, com escopo do trabalhador, modelo único de dados (conta, configurações e pausas) e persistência offline-first. A deliberação final depende de consenso do grupo e registro em ATA.
@@ -12,7 +12,23 @@ Registro das mudanças relevantes do projeto PausaAtiva.
 - `lib/features/timer/domain/timer_status.dart`: textos "Pronto para iniciar", "Em andamento" e "Pausado", para o estado do timer não depender só de cor. Só o primeiro aparece por enquanto. — *Caio Machado, issue #25*.
 - `lib/core/theme/app_theme.dart`: tema sóbrio em azul e verde, com a paleta da documentação técnica (`#176B73`, `#0F4C5C`, `#42A579`, fundo `#F5F7F8`, texto `#17252A`) e alvos de toque ampliados. — *Caio Machado, issue #25*.
 - `AGENTS.md`, `.githooks/commit-msg` e `.github/workflows/sem-atribuicao-ia.yml`: regra de que commits e PRs não citam a ferramenta de IA ou o agente usado, com hook local e verificação no PR. O uso de IA fica registrado só em `docs/uso-de-ia.md`. — *Caio Machado*.
+- `lib/features/alongar/`: entidade `Alongamento` e `enum Ilustracao` em `domain/` (Dart puro), lista `alongamentosEstaticos` com os quatro movimentos sentados em `data/` e tela da aba Alongar em `presentation/`, com um cartão por movimento e ícones provisórios do Material. — *Caio Machado, issue #30*.
+- `docs/uso-de-ia.md`: seção 3.8 com o registro do uso de IA na #30, incluindo que a tela da aba foi escrita pela IA e estudada e testada por Caio. A declaração da Portaria passa a citar as seções 3.5 a 3.8 para o Claude. — *Caio Machado, issue #30*.
 - `test/widget_test.dart`: teste que confere a abertura, os rótulos de leitor de tela das quatro abas e o texto "Pronto para iniciar". — *Caio Machado, issue #26*.
+
+- Firebase no projeto `pausaativa-unit`: `firebase_core`, `firebase_auth` e `cloud_firestore`, com um único ponto de inicialização no `main`, `firebase_options.dart`, `google-services.json` e `GoogleService-Info.plist` (arquivos de cliente, sem chave de serviço). Login por e-mail e senha ligado e banco do Firestore em `southamerica-east1`. — *Caio Machado, issue #28*.
+- `firestore.rules` e `firebase.json`: regras do Caminho A publicadas. Só a pessoa autenticada lê e escreve `users/{uid}`, a configuração e as pausas; pausa não se edita. — *Caio Machado, issue #29*.
+- `lib/features/conta/`: login, cadastro com aceite dos termos, recuperação de senha, perfil com sair e excluir a conta (apaga Authentication, Firestore e a cópia local). Mensagens de falha sem culpar a pessoa. — *Caio Machado, issues #33, #34, #35, #49 e #50*.
+- `lib/core/nuvem/nuvem.dart` e `lib/features/conta/data/sincronizacao.dart`: jornada e pausas espelhadas no Firestore da conta e reenviadas quando a rede volta (`connectivity_plus`), com ID estável por pausa. O timer não espera a nuvem. — *Caio Machado, issues #37, #44 e #54*.
+- `lib/features/lembretes/data/notificacoes.dart`: notificação local com `flutter_local_notifications` e `timezone`, agendada no aparelho, só no expediente e nos dias ativos, silenciosa por padrão; ações Alongar, Adiar 10 min (uma vez) e Dispensar. Ajustes no `AndroidManifest.xml`, `build.gradle.kts` (desugaring) e `AppDelegate.swift`. — *Caio Machado, issues #42, #43, #47 e #48*.
+- `integration_test/ciclo_test.dart`: ensaio do ciclo da #46 no simulador, com Firebase real. Ainda não passa: depois do cadastro, a tela de configuração não aparece no teste. — *Caio Machado, issue #46*.
+- `lib/core/storage/prefs.dart` e `lib/main.dart`: a `SharedPreferences` abre antes do `runApp` e fica disponível para todas as funcionalidades, sem depender de rede. Dependência `shared_preferences`. — *Caio Machado, issue #36*.
+- `lib/features/lembretes/`: entidade `Jornada` (intervalo 30, 45, 60 ou 90 min; pausa de 1, 2 ou 3 min; silencioso, vibração suave ou som discreto; expediente e dias ativos) e aba Lembretes, que grava ao tocar no chip. Sem botão de apagar; "Voltar ao padrão" é uma atualização. — *Caio Machado, issue #36*.
+- `lib/features/alongar/presentation/sequencia_screen.dart`: countdown por passo, proporcional ao conteúdo e escalado para a duração configurada (soma até 3 min), e o botão Concluir pausa, que pode ser usado no meio e é o único gesto que registra a pausa, com duração real e rótulo "Alongamento". Próximo e Pular etapa não gravam nada. — *Caio Machado, issues #31 e #32*.
+- `lib/features/timer/`: contagem grande com os estados "Pronto para iniciar", "Em andamento" e "Pausado"; Iniciar, Pausar, Retomar e Encerrar (sem gravar pausa); horário previsto da pausa salvo no aparelho, para a contagem continuar depois de fechar o app; dica de postura em rotação e botão "Testar lembrete em 10 s", que não grava pausa. — *Caio Machado, issues #38, #39, #40 e #41*.
+- `lib/features/historico/`: registro local só da pausa concluída (instante, duração e rótulo), sem editar nem apagar, e a tela "Histórico de pausas" agrupada em Hoje, Ontem e dias anteriores, aberta pelo Relatório. — *Caio Machado, issues #44 e #45*.
+- `lib/features/relatorio/`: relatório da semana corrente com quantidade, tempo total e barras de segunda a domingo; meta semanal opcional definida pela pessoa; exportação em PDF no aparelho com `pdf` e `printing`, pelo compartilhamento do sistema. Sem cartão de RH (Caminho A). — *Caio Machado, issues #51 e #52*.
+- `docs/uso-de-ia.md`: seção 3.9 com o registro do uso de IA nessas issues e o que ficou de fora. — *Caio Machado*.
 
 ### Alterado
 - `README.md`: inclusão do link da proposta, de seu status pendente e do novo arquivo na árvore de documentação. – *Yago Santana (@yagostn)*.
@@ -24,6 +40,8 @@ Registro das mudanças relevantes do projeto PausaAtiva.
 - `docs/uso-de-ia.md`: declaração de uso de IA conforme a Portaria CNPq nº 2.664/2026, especificando o uso de ChatGPT (diagramas e modelos 3.1 a 3.4), Claude (sprints e shell Flutter 3.5 e 3.6), Codex, Gemini e Copilot. — *João Vitor*.
 - `README.md`: atualização da árvore da estrutura do repositório com a remoção das pastas de regras de automação. — *João Vitor*.
 - `README.md`: inclusão das entregas e da responsabilidade de João Vitor na Atividade 06 (estrutura de pastas e declaração sobre o uso de IA conforme a Portaria CNPq nº 2.664/2026). — *João Vitor*.
+- `docs/decisao-escopo-unidade-ii.md` e `README.md`: status do Caminho A passa de proposta para aprovado em 18/11/2026, por decisão de Caio Machado como líder do grupo, e a #13 fica fora do escopo. — *Caio Machado, issue #1*.
+- `docs/uso-de-ia.md`: seção 3.7 com o registro do uso de IA na leitura do estudo de caso e na comparação com a proposta de escopo, antes do voto na #1. A declaração da Portaria passa a citar a seção 3.7 para o Claude. — *Caio Machado, issue #1*.
 
 ### Removido
 - Contador do template do `flutter create`, que impedia o `lib/main.dart` de compilar. — *Caio Machado, issue #24*.

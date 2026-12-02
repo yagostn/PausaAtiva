@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "289770528832",
+    "project_id": "pausaativa-unit",
+    "storage_bucket": "pausaativa-unit.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:289770528832:android:9598fcaffbce70b6003fa5",
+        "android_client_info": {
+          "package_name": "com.pausaativa.pausa_ativa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1k_NQym4RS8-3bL1vH3Zq8_4-L_zHlyI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

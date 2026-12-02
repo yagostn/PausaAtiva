@@ -154,7 +154,7 @@ Antonio Henrique acrescentou oito requisitos funcionais que o texto da Unidade I
 
 Entrega: [`docs/decisao-escopo-unidade-ii.md`](docs/decisao-escopo-unidade-ii.md)
 
-Yago Santana documentou a proposta do **Caminho A (trabalhador individual)**, a estrutura prevista para o Firestore e a persistência offline-first. **A aprovação do grupo ainda está pendente na [#1](https://github.com/yagostn/PausaAtiva/issues/1)**. Até a decisão ser confirmada, ninguém configura coleções nem regras no Firebase.
+Yago Santana documentou a proposta do **Caminho A (trabalhador individual)**, a estrutura prevista para o Firestore e a persistência offline-first. **Em 18/11/2026 Caio Machado, como líder do grupo, aprovou o Caminho A na [#1](https://github.com/yagostn/PausaAtiva/issues/1)**. O Firebase (#5) pode seguir esse modelo, e a #13 (RH e papéis) fica fora do escopo da Unidade II.
 
 ### Shell do aplicativo Flutter
 
@@ -176,6 +176,29 @@ João Vitor realizou a adequação e limpeza da estrutura de pastas do repositó
 
 ---
 
+## Atividade 07 — Unidade II: ciclo do aplicativo sem internet (01/12/2026)
+
+### Responsabilidade registrada
+
+| Integrante | Responsabilidade nesta atividade |
+|------------|----------------------------------|
+| Caio Machado | Jornada e lembretes (#36), sequência com countdown e concluir pausa (#31, #32), timer persistido com dica de postura e teste de 10 s (#38 a #41), histórico (#44, #45), relatório da semana e PDF (#51, #52) |
+
+O app agora faz o ciclo sem rede:
+
+1. **Lembretes:** intervalo, duração da pausa, tipo de aviso, expediente e dias ativos. Tocar no chip já grava no aparelho.
+2. **Timer:** Iniciar, Pausar, Retomar e Encerrar, com o estado em texto. O horário previsto da pausa fica salvo, então fechar e abrir o app não zera a contagem. Uma dica de postura e o botão "Testar lembrete em 10 s".
+3. **Alongar:** "1 de 4", countdown por passo que soma a duração configurada, Próximo, Pular etapa e Concluir pausa. Só Concluir pausa registra.
+4. **Relatório:** pausas e tempo total da semana, barras de segunda a domingo, meta opcional, Exportar PDF e "Ver histórico de pausas".
+
+Na mesma noite entraram o Firebase (projeto `pausaativa-unit`: login, cadastro, recuperar senha, perfil, sair, excluir conta, espelho da jornada e das pausas no Firestore e sincronização ao reconectar) e a notificação local com Alongar, Adiar 10 min e Dispensar (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54).
+
+Verificado: `flutter analyze` sem avisos, `flutter test test/widget_test.dart` passando e build para o simulador do iPhone. Pendente: o ensaio de ponta a ponta (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito nesta máquina, que não tem o Android SDK.
+
+O uso de IA nesta etapa está na seção 3.9 de [`docs/uso-de-ia.md`](docs/uso-de-ia.md).
+
+---
+
 ## Documentação sobre o uso de Inteligência Artificial
 
 Documento que registra a utilização de ferramentas de IA como apoio na elaboração dos diagramas e modelos do PausaAtiva, na organização das sprints e das issues da Unidade II e na implementação do shell do aplicativo Flutter (#4), em conformidade com a Portaria CNPq nº 2.664/2026, incluindo os prompts utilizados, os erros identificados durante a geração e as soluções adotadas pelo grupo.
@@ -192,17 +215,19 @@ PausaAtiva/
 ├── pubspec.yaml
 ├── analysis_options.yaml
 ├── android/              # minSdk 24 (Android 7.0)
-├── ios/ linux/ macos/ web/ windows/   # gerados pelo flutter create
+├── ios/                  # gerado pelo flutter create
 ├── lib/
 │   ├── main.dart
 │   ├── app.dart
 │   ├── core/
+│   │   ├── storage/      # SharedPreferences
 │   │   ├── theme/
 │   │   └── widgets/
 │   ├── shell/            # abertura e navegação das quatro abas
 │   └── features/
 │       ├── timer/        # presentation/ domain/ data/
 │       ├── alongar/      # presentation/ domain/ data/
+│       ├── historico/    # presentation/ domain/ data/
 │       ├── lembretes/    # presentation/ domain/ data/
 │       └── relatorio/    # presentation/ domain/ data/
 ├── test/
