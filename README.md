@@ -26,7 +26,9 @@ Aplicativo mobile que lembra trabalhadores em atividade sentada de fazer pausas 
 
 O PausaAtiva atende trabalhadores que passam longos períodos sentados e acabam esquecendo de se movimentar durante o expediente. O aplicativo envia lembretes discretos em intervalos configuráveis, conduz o usuário por uma sequência curta de alongamentos e registra as pausas realizadas para acompanhamento semanal.
 
-**Stack prevista:** Flutter, Dart, Riverpod e Firebase (Authentication e Cloud Firestore). Hoje o repositório já tem o shell do app Flutter com Riverpod; o Firebase entra na issue #5.
+**Stack:** Flutter, Dart, Riverpod e Firebase (Authentication e Cloud Firestore), com notificação local e armazenamento no aparelho.
+
+**Baixar o app:** o APK Android fica na página de [Releases](https://github.com/yagostn/PausaAtiva/releases).
 
 ---
 
@@ -176,24 +178,50 @@ João Vitor realizou a adequação e limpeza da estrutura de pastas do repositó
 
 ---
 
-## Atividade 07 — Unidade II: ciclo do aplicativo sem internet (01/12/2026)
+## Atividade 07 — Unidade II: aplicativo completo (01/12/2026)
 
 ### Responsabilidade registrada
 
 | Integrante | Responsabilidade nesta atividade |
 |------------|----------------------------------|
-| Caio Machado | Jornada e lembretes (#36), sequência com countdown e concluir pausa (#31, #32), timer persistido com dica de postura e teste de 10 s (#38 a #41), histórico (#44, #45), relatório da semana e PDF (#51, #52) |
+| Caio Machado | Ciclo sem rede: jornada (#36), sequência com countdown e concluir pausa (#31, #32), timer persistido com dica e teste de 10 s (#38 a #41), histórico (#44, #45), relatório e PDF (#51, #52). Firebase, conta e nuvem: #28, #29, #33 a #35, #37, #49, #50, #54. Notificação local, adiar e dispensar: #42, #43, #47, #48. Ensaio do ciclo (#46), fluxo de navegação (#14) e geração do APK. PRs #74 a #78 |
 
-O app agora faz o ciclo sem rede:
+### O que o app faz
 
-1. **Lembretes:** intervalo, duração da pausa, tipo de aviso, expediente e dias ativos. Tocar no chip já grava no aparelho.
-2. **Timer:** Iniciar, Pausar, Retomar e Encerrar, com o estado em texto. O horário previsto da pausa fica salvo, então fechar e abrir o app não zera a contagem. Uma dica de postura e o botão "Testar lembrete em 10 s".
-3. **Alongar:** "1 de 4", countdown por passo que soma a duração configurada, Próximo, Pular etapa e Concluir pausa. Só Concluir pausa registra.
-4. **Relatório:** pausas e tempo total da semana, barras de segunda a domingo, meta opcional, Exportar PDF e "Ver histórico de pausas".
+1. **Conta:** login, cadastro com aceite dos termos, recuperar senha, perfil, sair e excluir conta. "Não monitoramos seu computador" fica visível no login e na privacidade.
+2. **Lembretes:** intervalo, duração da pausa, tipo de aviso (silencioso por padrão), expediente e dias ativos. Tocar no chip já grava.
+3. **Timer:** Iniciar, Pausar, Retomar e Encerrar, com o estado em texto. A contagem continua depois de fechar o app. Dica de postura e "Testar lembrete em 10 s".
+4. **Notificação local:** só no expediente e nos dias ativos, sem internet e com o app fechado. Alongar, Adiar 10 min (uma vez) e Dispensar. Nada disso grava pausa.
+5. **Alongar:** "1 de 4", countdown por passo que soma a duração configurada, Próximo, Pular etapa e Concluir pausa. Só Concluir pausa registra.
+6. **Relatório e histórico:** pausas e tempo total da semana, barras de segunda a domingo, meta opcional, Exportar PDF e o histórico em Hoje, Ontem e dias anteriores.
+7. **Nuvem:** jornada e pausas espelhadas no Firestore da conta, com reenvio quando a rede volta. O ciclo não depende de internet.
 
-Na mesma noite entraram o Firebase (projeto `pausaativa-unit`: login, cadastro, recuperar senha, perfil, sair, excluir conta, espelho da jornada e das pausas no Firestore e sincronização ao reconectar) e a notificação local com Alongar, Adiar 10 min e Dispensar (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54).
+O caminho entre as telas está em [`docs/fluxo-navegacao.md`](docs/fluxo-navegacao.md) (#14).
 
-Verificado: `flutter analyze` sem avisos, `flutter test test/widget_test.dart` passando e build para o simulador do iPhone. Pendente: o ensaio de ponta a ponta (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito nesta máquina, que não tem o Android SDK.
+### Bibliotecas e por que cada uma
+
+| Biblioteca | Para quê |
+|---|---|
+| `flutter_riverpod` | Estado das telas e injeção de dependências (Firebase e notificações trocados por versões de teste) |
+| `shared_preferences` | Jornada, contagem, histórico e meta no aparelho, para funcionar sem rede (#36, #40, #44) |
+| `firebase_core`, `firebase_auth` | Conta com e-mail e senha (#28, #33 a #35, #50) |
+| `cloud_firestore` | Espelho da jornada e das pausas na conta; guarda as gravações offline e envia depois (#37, #44, #54) |
+| `connectivity_plus` | Saber que a rede voltou para reenviar os dados. Não bloqueia o timer (#54) |
+| `flutter_local_notifications`, `timezone` | Lembrete agendado no aparelho, sem push e sem internet (#42, #43, #47, #48). Firebase Cloud Messaging não é usado |
+| `pdf`, `printing` | Gerar o PDF da semana no aparelho e abrir o compartilhamento (#52) |
+| `integration_test` | Ensaio do ciclo de ponta a ponta no simulador (#46) |
+
+### Firebase
+
+Projeto `pausaativa-unit`. Login por e-mail e senha e Cloud Firestore em `southamerica-east1`. As regras do Caminho A estão em [`firestore.rules`](firestore.rules): só a própria pessoa lê e escreve `users/{uid}`, a configuração e as pausas. Os arquivos de cliente do FlutterFire (`firebase_options.dart`, `google-services.json` e `GoogleService-Info.plist`) estão no repositório; nenhuma chave de serviço.
+
+### Como rodar e verificar
+
+- Rodar: `flutter pub get` e `flutter run` num emulador Android (7.0 ou superior) ou no simulador do iPhone.
+- Testes: `flutter analyze`, `flutter test test/widget_test.dart` e, no simulador, `flutter test integration_test/ciclo_test.dart` (cria uma conta de teste, faz o ciclo e exclui a conta).
+- APK: o workflow [`.github/workflows/apk.yml`](.github/workflows/apk.yml) compila o APK e o anexa à Release quando uma tag `v*` é publicada.
+
+Verificado: `flutter analyze` sem avisos, teste da abertura e ensaio do ciclo passando no simulador do iPhone.
 
 O uso de IA nesta etapa está na seção 3.9 de [`docs/uso-de-ia.md`](docs/uso-de-ia.md).
 
@@ -214,24 +242,33 @@ PausaAtiva/
 ├── CHANGELOG.md
 ├── pubspec.yaml
 ├── analysis_options.yaml
-├── android/              # minSdk 24 (Android 7.0)
-├── ios/                  # gerado pelo flutter create
+├── firebase.json         # projeto Firebase e regras
+├── firestore.rules       # regras do Caminho A
+├── .github/workflows/
+│   └── apk.yml           # gera o APK e anexa à Release
+├── android/              # minSdk 24 (Android 7.0), compileSdk 37
+├── ios/
 ├── lib/
-│   ├── main.dart
+│   ├── main.dart         # inicializa Firebase, armazenamento e notificações
 │   ├── app.dart
+│   ├── firebase_options.dart
 │   ├── core/
+│   │   ├── nuvem/        # espelho no Firestore
 │   │   ├── storage/      # SharedPreferences
 │   │   ├── theme/
 │   │   └── widgets/
-│   ├── shell/            # abertura e navegação das quatro abas
+│   ├── shell/            # abertura, entrada da conta e as quatro abas
 │   └── features/
 │       ├── timer/        # presentation/ domain/ data/
 │       ├── alongar/      # presentation/ domain/ data/
+│       ├── conta/        # login, cadastro, perfil e sincronização
 │       ├── historico/    # presentation/ domain/ data/
 │       ├── lembretes/    # presentation/ domain/ data/
 │       └── relatorio/    # presentation/ domain/ data/
 ├── test/
 │   └── widget_test.dart
+├── integration_test/
+│   └── ciclo_test.dart   # ensaio do ciclo (#46)
 └── docs/
     ├── DiagramaCasoDeUso.pdf
     ├── DiagramaDeClasse.pdf
@@ -243,6 +280,7 @@ PausaAtiva/
     ├── benchmark.md
     ├── decisao-escopo-unidade-ii.md
     ├── estudo-de-caso.md
+    ├── fluxo-navegacao.md
     ├── personas.md
     ├── pesquisa.md
     ├── prototipo-baixa-fidelidade.pdf

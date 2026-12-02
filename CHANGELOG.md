@@ -16,12 +16,15 @@ Registro das mudanças relevantes do projeto PausaAtiva.
 - `docs/uso-de-ia.md`: seção 3.8 com o registro do uso de IA na #30, incluindo que a tela da aba foi escrita pela IA e estudada e testada por Caio. A declaração da Portaria passa a citar as seções 3.5 a 3.8 para o Claude. — *Caio Machado, issue #30*.
 - `test/widget_test.dart`: teste que confere a abertura, os rótulos de leitor de tela das quatro abas e o texto "Pronto para iniciar". — *Caio Machado, issue #26*.
 
+- `docs/uso-de-ia.md`: seção 3.9 passa a registrar a supervisão de Caio Machado nesta etapa (decisões de escopo e ordem, login no Firebase, leitura do código durante a escrita, aprovação de cada envio e merge dos PRs #74 a #77). — *Caio Machado*.
 - Firebase no projeto `pausaativa-unit`: `firebase_core`, `firebase_auth` e `cloud_firestore`, com um único ponto de inicialização no `main`, `firebase_options.dart`, `google-services.json` e `GoogleService-Info.plist` (arquivos de cliente, sem chave de serviço). Login por e-mail e senha ligado e banco do Firestore em `southamerica-east1`. — *Caio Machado, issue #28*.
 - `firestore.rules` e `firebase.json`: regras do Caminho A publicadas. Só a pessoa autenticada lê e escreve `users/{uid}`, a configuração e as pausas; pausa não se edita. — *Caio Machado, issue #29*.
 - `lib/features/conta/`: login, cadastro com aceite dos termos, recuperação de senha, perfil com sair e excluir a conta (apaga Authentication, Firestore e a cópia local). Mensagens de falha sem culpar a pessoa. — *Caio Machado, issues #33, #34, #35, #49 e #50*.
 - `lib/core/nuvem/nuvem.dart` e `lib/features/conta/data/sincronizacao.dart`: jornada e pausas espelhadas no Firestore da conta e reenviadas quando a rede volta (`connectivity_plus`), com ID estável por pausa. O timer não espera a nuvem. — *Caio Machado, issues #37, #44 e #54*.
 - `lib/features/lembretes/data/notificacoes.dart`: notificação local com `flutter_local_notifications` e `timezone`, agendada no aparelho, só no expediente e nos dias ativos, silenciosa por padrão; ações Alongar, Adiar 10 min (uma vez) e Dispensar. Ajustes no `AndroidManifest.xml`, `build.gradle.kts` (desugaring) e `AppDelegate.swift`. — *Caio Machado, issues #42, #43, #47 e #48*.
-- `integration_test/ciclo_test.dart`: ensaio do ciclo da #46 no simulador, com Firebase real. Ainda não passa: depois do cadastro, a tela de configuração não aparece no teste. — *Caio Machado, issue #46*.
+- `integration_test/ciclo_test.dart`: ensaio do ciclo da #46 no simulador, com Firebase real: cadastro, configuração da jornada, timer, alongar e concluir, relatório, histórico, documentos no Firestore, exclusão da conta e bloqueio do login depois dela. Passa no simulador do iPhone. — *Caio Machado, issue #46*.
+- `.github/workflows/apk.yml`: compila o APK Android no GitHub e o anexa à Release quando uma tag `v*` é publicada. — *Caio Machado*.
+- `docs/fluxo-navegacao.md`: fluxo de navegação real do app, com diagrama, passo a passo e o que o protótipo desenhou e o app não faz de propósito. — *Caio Machado, issue #14*.
 - `lib/core/storage/prefs.dart` e `lib/main.dart`: a `SharedPreferences` abre antes do `runApp` e fica disponível para todas as funcionalidades, sem depender de rede. Dependência `shared_preferences`. — *Caio Machado, issue #36*.
 - `lib/features/lembretes/`: entidade `Jornada` (intervalo 30, 45, 60 ou 90 min; pausa de 1, 2 ou 3 min; silencioso, vibração suave ou som discreto; expediente e dias ativos) e aba Lembretes, que grava ao tocar no chip. Sem botão de apagar; "Voltar ao padrão" é uma atualização. — *Caio Machado, issue #36*.
 - `lib/features/alongar/presentation/sequencia_screen.dart`: countdown por passo, proporcional ao conteúdo e escalado para a duração configurada (soma até 3 min), e o botão Concluir pausa, que pode ser usado no meio e é o único gesto que registra a pausa, com duração real e rótulo "Alongamento". Próximo e Pular etapa não gravam nada. — *Caio Machado, issues #31 e #32*.
@@ -29,6 +32,10 @@ Registro das mudanças relevantes do projeto PausaAtiva.
 - `lib/features/historico/`: registro local só da pausa concluída (instante, duração e rótulo), sem editar nem apagar, e a tela "Histórico de pausas" agrupada em Hoje, Ontem e dias anteriores, aberta pelo Relatório. — *Caio Machado, issues #44 e #45*.
 - `lib/features/relatorio/`: relatório da semana corrente com quantidade, tempo total e barras de segunda a domingo; meta semanal opcional definida pela pessoa; exportação em PDF no aparelho com `pdf` e `printing`, pelo compartilhamento do sistema. Sem cartão de RH (Caminho A). — *Caio Machado, issues #51 e #52*.
 - `docs/uso-de-ia.md`: seção 3.9 com o registro do uso de IA nessas issues e o que ficou de fora. — *Caio Machado*.
+
+### Corrigido
+- `lib/shell/auth_gate.dart` e `lib/features/conta/data/sincronizacao.dart`: conta nova pulava a configuração da jornada, porque a sincronização subia a jornada padrão antes de o app conferir a nuvem. A sincronização agora começa depois de preparar a conta e só sobe a jornada que a pessoa configurou. — *Caio Machado, issue #46*.
+- `android/app/build.gradle.kts`, `android/settings.gradle.kts` e `android/gradle.properties`: o Android compila com o SDK 37 e o Android Gradle Plugin 9.1.1, exigidos por `flutter_local_notifications` e `androidx.core`. — *Caio Machado, issue #42*.
 
 ### Alterado
 - `README.md`: inclusão do link da proposta, de seu status pendente e do novo arquivo na árvore de documentação. – *Yago Santana (@yagostn)*.
