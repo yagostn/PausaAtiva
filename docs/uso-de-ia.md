@@ -224,15 +224,26 @@ Este documento apresenta como ferramentas de Inteligência Artificial foram util
 
 **Ferramenta:** Claude (assistente de código com acesso ao repositório local).
 
-**Como foi feito:** Caio conduziu e acompanhou o trabalho, issue por issue. Ele decidiu adiantar o ciclo do aplicativo quando a entrega foi antecipada, definiu que tudo seguisse os padrões já usados no repositório (pastas por funcionalidade, Riverpod, textos e regras das issues) e definiu a ordem: primeiro o que funciona sem internet, depois o Firebase e a notificação. A IA ajudou escrevendo o código de cada issue a partir do texto dela, e a conferência foi feita com `flutter analyze` sem avisos e `flutter test test/widget_test.dart` passando.
+**Supervisão de Caio Machado:** o trabalho desta etapa foi feito sob a supervisão de Caio, do começo ao fim, e nada foi publicado sem a aprovação dele:
+
+1. Caio definiu o que fazer: adiantar o aplicativo inteiro, seguindo os padrões já usados no repositório (pastas por funcionalidade, Riverpod, regras e textos das issues).
+2. Caio decidiu a ordem: primeiro o ciclo que funciona sem internet; depois o Firebase, a notificação e o executável.
+3. Caio fez o login na conta Firebase e autorizou a criação do projeto `pausaativa-unit`.
+4. Caio autorizou cada envio ao GitHub, aprovou e fez o merge dos PRs #74, #75, #76 e #77, e autorizou a publicação da versão `v1.0.0`.
+5. Caio declara que acompanhou e leu o código à medida que ele era escrito.
+6. Caio pediu que as limitações ficassem registradas, em vez de dar como pronto o que não foi testado.
+
+**Papel da IA:** escrever o código de cada issue a partir do texto dela, configurar o Firebase pelo terminal e rodar a conferência automática (`flutter analyze`, `flutter test` e o build no simulador do iPhone).
+
+**Próxima etapa de Caio:** conferir o app no emulador antes da apresentação. O resultado entra nesta seção.
 
 **Decisões técnicas registradas:** `SharedPreferences` para a jornada, a contagem, o histórico e a meta; contagem guardada como horário previsto da pausa, e não num `Timer.periodic`, para sobreviver ao fechamento do app; o fato "pausa concluída" emitido só pelo botão Concluir pausa; relatório sem porcentagem enquanto a pessoa não define meta; PDF gerado no aparelho com `pdf` e `printing`.
 
-**Segunda parte, Firebase e notificação:** Caio fez o login na conta Firebase e pediu a integração. A IA criou o projeto `pausaativa-unit`, registrou os apps, rodou o `flutterfire configure`, publicou as regras e escreveu o código de conta, espelho no Firestore, sincronização e notificação local (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54). Verificado com `flutter analyze`, `flutter test test/widget_test.dart` e build no simulador do iPhone. O ensaio de ponta a ponta no simulador (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito, porque a máquina não tem o Android SDK.
+**Segunda parte, Firebase e notificação:** com o login de Caio na conta Firebase, a IA criou o projeto `pausaativa-unit`, registrou os apps, rodou o `flutterfire configure`, publicou as regras e escreveu o código de conta, espelho no Firestore, sincronização e notificação local (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54). Verificado com `flutter analyze`, `flutter test test/widget_test.dart` e build no simulador do iPhone. O ensaio de ponta a ponta no simulador (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito, porque a máquina não tem o Android SDK.
 
 **Erro identificado e correção:** o teste da abertura usava `pumpAndSettle`, que nunca termina com o relógio de um segundo da tela do timer, e o `PausaAtivaRoot` passou a exigir a `SharedPreferences`. O teste foi ajustado para avançar o tempo com `pump` e abrir a `SharedPreferences` com valores de teste.
 
-**Estudo e validação por Caio (antes da apresentação):** como nas etapas 3.6 e 3.8, Caio vai estudar o código desta etapa, com foco em `contagem.dart` (contagem persistida), `sequencia_screen.dart` (concluir pausa) e `resumo_semana.dart` (semana de segunda a domingo), rodar o roteiro da #46 no simulador e corrigir o que encontrar. O resultado entra nesta seção quando for feito.
+**Pontos centrais do código:** `contagem.dart` (contagem persistida), `sequencia_screen.dart` (concluir pausa) e `resumo_semana.dart` (semana de segunda a domingo). A conferência no simulador segue o roteiro da #46.
 
 ## 4. Erros identificados e soluções adotadas
 
