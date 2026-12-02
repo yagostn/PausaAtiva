@@ -228,9 +228,14 @@ Este documento apresenta como ferramentas de Inteligência Artificial foram util
 
 **Decisões técnicas registradas:** `SharedPreferences` para a jornada, a contagem, o histórico e a meta; contagem guardada como horário previsto da pausa, e não num `Timer.periodic`, para sobreviver ao fechamento do app; o fato "pausa concluída" emitido só pelo botão Concluir pausa; relatório sem porcentagem enquanto a pessoa não define meta; PDF gerado no aparelho com `pdf` e `printing`.
 
-**Segunda parte, Firebase e notificação:** Caio fez o login na conta Firebase e pediu a integração. A IA criou o projeto `pausaativa-unit`, registrou os apps, rodou o `flutterfire configure`, publicou as regras e escreveu o código de conta, espelho no Firestore, sincronização e notificação local (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54). Verificado com `flutter analyze`, `flutter test test/widget_test.dart` e build no simulador do iPhone. O ensaio de ponta a ponta no simulador (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito, porque a máquina não tem o Android SDK.
+**Segunda parte, Firebase e notificação:** Caio fez o login na conta Firebase e pediu a integração. A IA criou o projeto `pausaativa-unit`, registrou os apps, rodou o `flutterfire configure`, publicou as regras e escreveu o código de conta, espelho no Firestore, sincronização e notificação local (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54). Verificado com `flutter analyze`, `flutter test test/widget_test.dart` e o ensaio de ponta a ponta no simulador do iPhone (`integration_test/ciclo_test.dart`). O APK Android é compilado pelo GitHub Actions, porque a máquina usada não tem o Android SDK.
 
-**Erro identificado e correção:** o teste da abertura usava `pumpAndSettle`, que nunca termina com o relógio de um segundo da tela do timer, e o `PausaAtivaRoot` passou a exigir a `SharedPreferences`. O teste foi ajustado para avançar o tempo com `pump` e abrir a `SharedPreferences` com valores de teste.
+**Erros identificados e correções:**
+
+- O ensaio de ponta a ponta mostrou que uma conta nova pulava a configuração da jornada: a sincronização subia a jornada padrão antes de o app conferir a nuvem. A sincronização passou a começar depois de preparar a conta e só sobe a jornada configurada pela pessoa.
+- O primeiro build do APK no GitHub falhou porque `flutter_local_notifications` exige compilar com o Android SDK 37. O `compileSdk` foi para 37.
+- O próprio ensaio tocava no título "Criar conta" da barra superior, e não no botão. Foi corrigido para tocar no botão.
+- O teste da abertura usava `pumpAndSettle`, que nunca termina com o relógio de um segundo da tela do timer, e o `PausaAtivaRoot` passou a exigir a `SharedPreferences`. O teste foi ajustado para avançar o tempo com `pump` e abrir a `SharedPreferences` com valores de teste.
 
 **Estudo e validação por Caio (antes da apresentação):** como nas etapas 3.6 e 3.8, Caio vai estudar o código desta etapa, com foco em `contagem.dart` (contagem persistida), `sequencia_screen.dart` (concluir pausa) e `resumo_semana.dart` (semana de segunda a domingo), rodar o roteiro da #46 no simulador e corrigir o que encontrar. O resultado entra nesta seção quando for feito.
 

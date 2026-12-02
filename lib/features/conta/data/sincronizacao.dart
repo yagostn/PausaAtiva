@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/nuvem/nuvem.dart';
+import '../../../core/storage/prefs.dart';
 import '../../historico/data/historico_store.dart';
 import '../../lembretes/data/jornada_store.dart';
 import 'conta_repository.dart';
@@ -32,7 +33,10 @@ class Sincronizacao {
     if (uid == null) return;
     final nuvem = _ref.read(nuvemProvider);
     try {
-      await nuvem.salvarJornada(uid, _ref.read(jornadaProvider));
+      // Só sobe a jornada que a pessoa configurou, não o padrão do app.
+      if (_ref.read(prefsProvider).getBool('jornadaConfigurada') ?? false) {
+        await nuvem.salvarJornada(uid, _ref.read(jornadaProvider));
+      }
       for (final pausa in _ref.read(historicoProvider)) {
         await nuvem.salvarPausa(uid, pausa);
       }
