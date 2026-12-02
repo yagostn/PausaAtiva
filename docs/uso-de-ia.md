@@ -228,7 +228,7 @@ Este documento apresenta como ferramentas de Inteligência Artificial foram util
 
 **Decisões técnicas registradas:** `SharedPreferences` para a jornada, a contagem, o histórico e a meta; contagem guardada como horário previsto da pausa, e não num `Timer.periodic`, para sobreviver ao fechamento do app; o fato "pausa concluída" emitido só pelo botão Concluir pausa; relatório sem porcentagem enquanto a pessoa não define meta; PDF gerado no aparelho com `pdf` e `printing`.
 
-**O que ficou de fora e por quê:** Firebase (#28, #29, #33 a #35, #37, #49, #50, #54), porque depende do projeto no console Firebase e do `flutterfire configure`. Notificação local, adiar e dispensar (#42, #43, #47, #48), porque exigem configuração nativa do Android, e a máquina usada não tinha o Android SDK para compilar e conferir.
+**Segunda parte, Firebase e notificação:** Caio fez o login na conta Firebase e pediu a integração. A IA criou o projeto `pausaativa-unit`, registrou os apps, rodou o `flutterfire configure`, publicou as regras e escreveu o código de conta, espelho no Firestore, sincronização e notificação local (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54). Verificado com `flutter analyze`, `flutter test test/widget_test.dart` e build no simulador do iPhone. O ensaio de ponta a ponta no simulador (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito, porque a máquina não tem o Android SDK.
 
 **Erro identificado e correção:** o teste da abertura usava `pumpAndSettle`, que nunca termina com o relógio de um segundo da tela do timer, e o `PausaAtivaRoot` passou a exigir a `SharedPreferences`. O teste foi ajustado para avançar o tempo com `pump` e abrir a `SharedPreferences` com valores de teste.
 

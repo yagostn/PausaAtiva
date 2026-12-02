@@ -191,7 +191,11 @@ O app agora faz o ciclo sem rede:
 3. **Alongar:** "1 de 4", countdown por passo que soma a duração configurada, Próximo, Pular etapa e Concluir pausa. Só Concluir pausa registra.
 4. **Relatório:** pausas e tempo total da semana, barras de segunda a domingo, meta opcional, Exportar PDF e "Ver histórico de pausas".
 
-Ainda faltam o Firebase (conta, login e espelho na nuvem: #28, #29, #33 a #35, #37, #49, #50, #54) e a notificação local com adiar e dispensar (#42, #43, #47, #48). O uso de IA nesta etapa está na seção 3.9 de [`docs/uso-de-ia.md`](docs/uso-de-ia.md).
+Na mesma noite entraram o Firebase (projeto `pausaativa-unit`: login, cadastro, recuperar senha, perfil, sair, excluir conta, espelho da jornada e das pausas no Firestore e sincronização ao reconectar) e a notificação local com Alongar, Adiar 10 min e Dispensar (#28, #29, #33 a #35, #37, #42, #43, #47 a #50, #54).
+
+Verificado: `flutter analyze` sem avisos, `flutter test test/widget_test.dart` passando e build para o simulador do iPhone. Pendente: o ensaio de ponta a ponta (`integration_test/ciclo_test.dart`) ainda falha depois do cadastro, e o build Android não foi feito nesta máquina, que não tem o Android SDK.
+
+O uso de IA nesta etapa está na seção 3.9 de [`docs/uso-de-ia.md`](docs/uso-de-ia.md).
 
 ---
 

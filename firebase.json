@@ -1,0 +1,38 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "pausaativa-unit",
+          "appId": "1:289770528832:android:9598fcaffbce70b6003fa5",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "pausaativa-unit",
+          "appId": "1:289770528832:ios:94fe81cc146f8360003fa5",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "pausaativa-unit",
+          "configurations": {
+            "android": "1:289770528832:android:9598fcaffbce70b6003fa5",
+            "ios": "1:289770528832:ios:94fe81cc146f8360003fa5"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  }
+}

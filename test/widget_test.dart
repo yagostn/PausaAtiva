@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pausa_ativa/app.dart';
+import 'package:pausa_ativa/features/conta/data/conta_repository.dart';
+import 'package:pausa_ativa/features/conta/data/sincronizacao.dart';
+import 'package:pausa_ativa/features/conta/domain/conta.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -7,14 +10,31 @@ void main() {
     WidgetTester tester,
   ) async {
     final semantica = tester.ensureSemantics();
-    SharedPreferences.setMockInitialValues({});
+    // Conta já logada e com a jornada configurada neste aparelho.
+    SharedPreferences.setMockInitialValues({
+      'uidLocal': 'teste',
+      'jornadaConfigurada': true,
+    });
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(PausaAtivaRoot(prefs: prefs));
+    await tester.pumpWidget(
+      PausaAtivaRoot(
+        prefs: prefs,
+        overrides: [
+          sessaoProvider.overrideWith(
+            (ref) => Stream.value(
+              const Conta(uid: 'teste', nome: 'Teste', email: 't@exemplo.com'),
+            ),
+          ),
+          conexaoProvider.overrideWithValue(const Stream.empty()),
+        ],
+      ),
+    );
 
     expect(find.text('PausaAtiva'), findsOneWidget);
     expect(find.text('Pausas da sua jornada'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
 
     for (final rotulo in ['Timer', 'Alongar', 'Lembretes', 'Relatório']) {

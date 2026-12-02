@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Regras do Caminho A (docs/decisao-escopo-unidade-ii.md, seção 3, e issue #29).
+// Só a pessoa autenticada lê e escreve os próprios documentos, em users/{uid}.
+// Não existe leitura de outra conta.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dono(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function contaValida(d) {
+      return d.keys().hasOnly(['name', 'email'])
+        && d.name is string && d.email is string;
+    }
+
+    function configuracaoValida(d) {
+      return d.keys().hasOnly(['intervalMinutes', 'durationMinutes', 'reminderType',
+                               'workdayStart', 'workdayEnd', 'activeDays', 'updatedAt'])
+        && d.intervalMinutes in [30, 45, 60, 90]
+        && d.durationMinutes in [1, 2, 3]
+        && d.reminderType in ['silent', 'vibration', 'sound']
+        && d.workdayStart is string && d.workdayEnd is string
+        && d.activeDays is list;
+    }
+
+    function pausaValida(d) {
+      return d.keys().hasOnly(['completedAt', 'durationSeconds', 'label'])
+        && d.completedAt is timestamp
+        && d.durationSeconds is int && d.durationSeconds > 0
+        && d.label is string;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if dono(uid);
+      allow create, update: if dono(uid) && contaValida(request.resource.data);
+
+      // Uma configuração por conta, no documento fixo "pause".
+      match /settings/{doc} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid) && doc == 'pause'
+          && configuracaoValida(request.resource.data);
+      }
+
+      // Pausa concluída não se edita. Reenviar o mesmo registro (mesmo ID e
+      // mesmos dados) é aceito, para a sincronização ser idempotente. Apagar
+      // só acontece na exclusão da conta.
+      match /pauses/{pauseId} {
+        allow read, delete: if dono(uid);
+        allow create: if dono(uid) && pausaValida(request.resource.data);
+        allow update: if dono(uid) && request.resource.data == resource.data;
+      }
+    }
+  }
+}
