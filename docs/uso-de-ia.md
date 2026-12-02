@@ -224,17 +224,17 @@ Este documento apresenta como ferramentas de Inteligência Artificial foram util
 
 **Ferramenta:** Claude (assistente de código com acesso ao repositório local).
 
-**Prompt (resumo do pedido de Caio):**
+**Papel de Caio:** decidiu adiantar o ciclo do aplicativo quando a entrega foi antecipada, definiu que o trabalho seguisse os padrões já usados no repositório (pastas por funcionalidade, Riverpod, textos e regras das issues) e definiu a ordem: primeiro o que funciona sem internet, depois o Firebase e a notificação.
 
-> Fazer tudo o que as issues pedem, seguindo os padrões do projeto, porque a entrega foi antecipada para hoje.
+**Papel da IA:** escrever o código de cada issue a partir do texto dela e rodar a conferência automática (`flutter analyze` sem avisos e `flutter test test/widget_test.dart` passando).
 
-**Como foi feito:** Caio pediu o trabalho e definiu que ele seguisse os padrões do repositório (pastas por funcionalidade, Riverpod, textos das issues). O código desta etapa foi escrito pela IA, issue por issue, a partir do texto de cada issue: `SharedPreferences` para a jornada, a contagem, o histórico e a meta; contagem guardada como horário previsto da pausa, e não num `Timer.periodic`; o fato "pausa concluída" emitido só pelo botão Concluir pausa; o relatório sem porcentagem enquanto a pessoa não define meta; e o PDF gerado no aparelho com `pdf` e `printing`. A conferência automática foi `flutter analyze` sem avisos e `flutter test test/widget_test.dart` passando.
+**Decisões técnicas registradas:** `SharedPreferences` para a jornada, a contagem, o histórico e a meta; contagem guardada como horário previsto da pausa, e não num `Timer.periodic`, para sobreviver ao fechamento do app; o fato "pausa concluída" emitido só pelo botão Concluir pausa; relatório sem porcentagem enquanto a pessoa não define meta; PDF gerado no aparelho com `pdf` e `printing`.
 
-**O que ficou de fora e por quê:** Firebase (#28, #29, #33 a #35, #37, #49, #50, #54), porque depende do projeto no console Firebase e do `flutterfire configure`, que só o grupo pode fazer. Notificação local, adiar e dispensar (#42, #43, #47, #48), porque exigem configuração nativa do Android, e a máquina usada não tinha o Android SDK para compilar e conferir.
+**O que ficou de fora e por quê:** Firebase (#28, #29, #33 a #35, #37, #49, #50, #54), porque depende do projeto no console Firebase e do `flutterfire configure`. Notificação local, adiar e dispensar (#42, #43, #47, #48), porque exigem configuração nativa do Android, e a máquina usada não tinha o Android SDK para compilar e conferir.
 
 **Erro identificado e correção:** o teste da abertura usava `pumpAndSettle`, que nunca termina com o relógio de um segundo da tela do timer, e o `PausaAtivaRoot` passou a exigir a `SharedPreferences`. O teste foi ajustado para avançar o tempo com `pump` e abrir a `SharedPreferences` com valores de teste.
 
-**Validação pendente:** os itens "pronto quando" de cada issue ainda precisam ser conferidos no emulador Android por Caio, que registra aqui o resultado e o que corrigir.
+**Estudo e validação por Caio (antes da apresentação):** como nas etapas 3.6 e 3.8, Caio vai estudar o código desta etapa, com foco em `contagem.dart` (contagem persistida), `sequencia_screen.dart` (concluir pausa) e `resumo_semana.dart` (semana de segunda a domingo), rodar o roteiro da #46 no simulador e corrigir o que encontrar. O resultado entra nesta seção quando for feito.
 
 ## 4. Erros identificados e soluções adotadas
 
