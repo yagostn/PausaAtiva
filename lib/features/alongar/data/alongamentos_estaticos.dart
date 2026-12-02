@@ -12,6 +12,7 @@ const List<Alongamento> alongamentosEstaticos = [
         'Incline a cabeça devagar para o lado direito. Mantenha os ombros '
         'baixos, relaxados e longe das orelhas.',
     ilustracao: Ilustracao.pescoco,
+    segundos: 45,
   ),
   Alongamento(
     titulo: 'Elevação de ombros',
@@ -20,6 +21,7 @@ const List<Alongamento> alongamentosEstaticos = [
         'Suba os ombros em direção às orelhas, segure 2 segundos e solte '
         'devagar, no ritmo da respiração.',
     ilustracao: Ilustracao.ombros,
+    segundos: 45,
   ),
   Alongamento(
     titulo: 'Inclinação da coluna',
@@ -28,6 +30,7 @@ const List<Alongamento> alongamentosEstaticos = [
         'Com os braços acima da cabeça, incline o tronco para o lado. '
         'Mantenha o quadril firme no assento da cadeira.',
     ilustracao: Ilustracao.coluna,
+    segundos: 45,
   ),
   Alongamento(
     titulo: 'Punhos e antebraços',
@@ -36,5 +39,6 @@ const List<Alongamento> alongamentosEstaticos = [
         'Com os braços estendidos, movimente os punhos para cima e para '
         'baixo, sem forçar. Ideal para quem digita muito.',
     ilustracao: Ilustracao.punhos,
+    segundos: 45,
   ),
 ];

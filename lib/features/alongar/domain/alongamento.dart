@@ -11,10 +11,12 @@ class Alongamento {
     required this.foco,
     required this.descricao,
     required this.ilustracao,
+    required this.segundos,
   });
 
   final String titulo;
   final String foco;
   final String descricao;
   final Ilustracao ilustracao;
+  final int segundos; // Quanto tempo o passo dura no cronômetro, em segundos.
 }

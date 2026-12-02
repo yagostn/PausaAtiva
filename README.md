@@ -176,6 +176,25 @@ João Vitor realizou a adequação e limpeza da estrutura de pastas do repositó
 
 ---
 
+## Atividade 07 — Unidade II: ciclo do aplicativo sem internet (01/12/2026)
+
+### Responsabilidade registrada
+
+| Integrante | Responsabilidade nesta atividade |
+|------------|----------------------------------|
+| Caio Machado | Jornada e lembretes (#36), sequência com countdown e concluir pausa (#31, #32), timer persistido com dica de postura e teste de 10 s (#38 a #41), histórico (#44, #45), relatório da semana e PDF (#51, #52) |
+
+O app agora faz o ciclo sem rede:
+
+1. **Lembretes:** intervalo, duração da pausa, tipo de aviso, expediente e dias ativos. Tocar no chip já grava no aparelho.
+2. **Timer:** Iniciar, Pausar, Retomar e Encerrar, com o estado em texto. O horário previsto da pausa fica salvo, então fechar e abrir o app não zera a contagem. Uma dica de postura e o botão "Testar lembrete em 10 s".
+3. **Alongar:** "1 de 4", countdown por passo que soma a duração configurada, Próximo, Pular etapa e Concluir pausa. Só Concluir pausa registra.
+4. **Relatório:** pausas e tempo total da semana, barras de segunda a domingo, meta opcional, Exportar PDF e "Ver histórico de pausas".
+
+Ainda faltam o Firebase (conta, login e espelho na nuvem: #28, #29, #33 a #35, #37, #49, #50, #54) e a notificação local com adiar e dispensar (#42, #43, #47, #48). O uso de IA nesta etapa está na seção 3.9 de [`docs/uso-de-ia.md`](docs/uso-de-ia.md).
+
+---
+
 ## Documentação sobre o uso de Inteligência Artificial
 
 Documento que registra a utilização de ferramentas de IA como apoio na elaboração dos diagramas e modelos do PausaAtiva, na organização das sprints e das issues da Unidade II e na implementação do shell do aplicativo Flutter (#4), em conformidade com a Portaria CNPq nº 2.664/2026, incluindo os prompts utilizados, os erros identificados durante a geração e as soluções adotadas pelo grupo.
@@ -197,12 +216,14 @@ PausaAtiva/
 │   ├── main.dart
 │   ├── app.dart
 │   ├── core/
+│   │   ├── storage/      # SharedPreferences
 │   │   ├── theme/
 │   │   └── widgets/
 │   ├── shell/            # abertura e navegação das quatro abas
 │   └── features/
 │       ├── timer/        # presentation/ domain/ data/
 │       ├── alongar/      # presentation/ domain/ data/
+│       ├── historico/    # presentation/ domain/ data/
 │       ├── lembretes/    # presentation/ domain/ data/
 │       └── relatorio/    # presentation/ domain/ data/
 ├── test/

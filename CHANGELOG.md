@@ -2,7 +2,7 @@
 
 Registro das mudanças relevantes do projeto PausaAtiva.
 
-## [Não lançado] — 11/11/2026
+## [Não lançado] — 01/12/2026
 
 ### Adicionado
 - `docs/decisao-escopo-unidade-ii.md`: proposta do **Caminho A** para a Unidade II, com escopo do trabalhador, modelo único de dados (conta, configurações e pausas) e persistência offline-first. A deliberação final depende de consenso do grupo e registro em ATA.
@@ -15,6 +15,14 @@ Registro das mudanças relevantes do projeto PausaAtiva.
 - `lib/features/alongar/`: entidade `Alongamento` e `enum Ilustracao` em `domain/` (Dart puro), lista `alongamentosEstaticos` com os quatro movimentos sentados em `data/` e tela da aba Alongar em `presentation/`, com um cartão por movimento e ícones provisórios do Material. — *Caio Machado, issue #30*.
 - `docs/uso-de-ia.md`: seção 3.8 com o registro do uso de IA na #30, incluindo que a tela da aba foi escrita pela IA e estudada e testada por Caio. A declaração da Portaria passa a citar as seções 3.5 a 3.8 para o Claude. — *Caio Machado, issue #30*.
 - `test/widget_test.dart`: teste que confere a abertura, os rótulos de leitor de tela das quatro abas e o texto "Pronto para iniciar". — *Caio Machado, issue #26*.
+
+- `lib/core/storage/prefs.dart` e `lib/main.dart`: a `SharedPreferences` abre antes do `runApp` e fica disponível para todas as funcionalidades, sem depender de rede. Dependência `shared_preferences`. — *Caio Machado, issue #36*.
+- `lib/features/lembretes/`: entidade `Jornada` (intervalo 30, 45, 60 ou 90 min; pausa de 1, 2 ou 3 min; silencioso, vibração suave ou som discreto; expediente e dias ativos) e aba Lembretes, que grava ao tocar no chip. Sem botão de apagar; "Voltar ao padrão" é uma atualização. — *Caio Machado, issue #36*.
+- `lib/features/alongar/presentation/sequencia_screen.dart`: countdown por passo, proporcional ao conteúdo e escalado para a duração configurada (soma até 3 min), e o botão Concluir pausa, que pode ser usado no meio e é o único gesto que registra a pausa, com duração real e rótulo "Alongamento". Próximo e Pular etapa não gravam nada. — *Caio Machado, issues #31 e #32*.
+- `lib/features/timer/`: contagem grande com os estados "Pronto para iniciar", "Em andamento" e "Pausado"; Iniciar, Pausar, Retomar e Encerrar (sem gravar pausa); horário previsto da pausa salvo no aparelho, para a contagem continuar depois de fechar o app; dica de postura em rotação e botão "Testar lembrete em 10 s", que não grava pausa. — *Caio Machado, issues #38, #39, #40 e #41*.
+- `lib/features/historico/`: registro local só da pausa concluída (instante, duração e rótulo), sem editar nem apagar, e a tela "Histórico de pausas" agrupada em Hoje, Ontem e dias anteriores, aberta pelo Relatório. — *Caio Machado, issues #44 e #45*.
+- `lib/features/relatorio/`: relatório da semana corrente com quantidade, tempo total e barras de segunda a domingo; meta semanal opcional definida pela pessoa; exportação em PDF no aparelho com `pdf` e `printing`, pelo compartilhamento do sistema. Sem cartão de RH (Caminho A). — *Caio Machado, issues #51 e #52*.
+- `docs/uso-de-ia.md`: seção 3.9 com o registro do uso de IA nessas issues e o que ficou de fora. — *Caio Machado*.
 
 ### Alterado
 - `README.md`: inclusão do link da proposta, de seu status pendente e do novo arquivo na árvore de documentação. – *Yago Santana (@yagostn)*.
