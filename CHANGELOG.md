@@ -16,6 +16,7 @@ Registro das mudanças relevantes do projeto PausaAtiva.
 - `docs/uso-de-ia.md`: seção 3.8 com o registro do uso de IA na #30, incluindo que a tela da aba foi escrita pela IA e estudada e testada por Caio. A declaração da Portaria passa a citar as seções 3.5 a 3.8 para o Claude. — *Caio Machado, issue #30*.
 - `test/widget_test.dart`: teste que confere a abertura, os rótulos de leitor de tela das quatro abas e o texto "Pronto para iniciar". — *Caio Machado, issue #26*.
 
+- `docs/uso-de-ia.md`: seção 3.9 passa a registrar a supervisão de Caio Machado nesta etapa (decisões de escopo e ordem, login no Firebase, aprovação de cada envio e merge dos PRs #74 a #77). — *Caio Machado*.
 - Firebase no projeto `pausaativa-unit`: `firebase_core`, `firebase_auth` e `cloud_firestore`, com um único ponto de inicialização no `main`, `firebase_options.dart`, `google-services.json` e `GoogleService-Info.plist` (arquivos de cliente, sem chave de serviço). Login por e-mail e senha ligado e banco do Firestore em `southamerica-east1`. — *Caio Machado, issue #28*.
 - `firestore.rules` e `firebase.json`: regras do Caminho A publicadas. Só a pessoa autenticada lê e escreve `users/{uid}`, a configuração e as pausas; pausa não se edita. — *Caio Machado, issue #29*.
 - `lib/features/conta/`: login, cadastro com aceite dos termos, recuperação de senha, perfil com sair e excluir a conta (apaga Authentication, Firestore e a cópia local). Mensagens de falha sem culpar a pessoa. — *Caio Machado, issues #33, #34, #35, #49 e #50*.
